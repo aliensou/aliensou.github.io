@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="renderer" content="webkit">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+     <link rel="shortcut icon" href= /img/favicon.ico >
+    <title>
+        横展開の川
+    </title>
+    <meta name="description" content= ようこよ、そうです。よろしくお願いします！ >
+    <meta name="keywords" content= Blog,Hexo,CYJ, >
+    
+<link rel="stylesheet" href="/libs/highlight/styles/monokai-sublime.css">
+
+    
+<link rel="stylesheet" href="/libs/font-awesome/css/font-awesome.min.css">
+
+    
+<link rel="stylesheet" href="/css/style.css">
+
+    <script src='//unpkg.com/valine/dist/Valine.min.js'></script>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-S3520FEFPG"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S3520FEFPG');
+    </script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body id="bodyx">
+    <div class="hd posts">
+    <a href="/index.html"><i class="fa fa-home
+ replay-btn" aria-hidden="true"></i></a>
+    <div class="post-title">
+        <p>
+            Windows10 2004で自動アップデートされたChromium版Microsoft Edgeを元に戻す方法
+        </p>
+        <hr>
+    </div>
+    <div class="post-content">
+        <h1 id="Windows10-2004で自動アップデートされたChromium版Microsoft-Edgeを元に戻す方法"><a href="#Windows10-2004で自動アップデートされたChromium版Microsoft-Edgeを元に戻す方法" class="headerlink" title="Windows10 2004で自動アップデートされたChromium版Microsoft Edgeを元に戻す方法"></a>Windows10 2004で自動アップデートされたChromium版Microsoft Edgeを元に戻す方法</h1><h3 id="前提："><a href="#前提：" class="headerlink" title="前提："></a>前提：</h3><p>【旧Edge】ロゴ：平坦な単色の「e」ロゴ、バージョン：44前後、エンジン：EdgeHTMLエンジン</p>
+<p>【新Edge】ロゴ：立体的な渦巻き状の「e」ロゴ、バージョン：88前後、エンジン：Blinkエンジン</p>
+<h3 id="事象："><a href="#事象：" class="headerlink" title="事象："></a>事象：</h3><p>システム開発で【旧Edge】を使うことが前提です。</p>
+<p>自分の環境では、Windows10の自動アップデートに伴い、EdgeがChromium版Microsoft Edgeになりました。</p>
+<p>ネットで調べたところ、自動アップデートされたChromium版Microsoft Edgeは元には戻せないと説明されていましたが、手間をかければ不可能ではありません。以前のWindows10 のバージョンに再セットアップすることで、従来版の Microsoft Edge の入ったWindows10をインストールすることができます。</p>
+<p>Windows10を前のバージョンへ戻したくないため、別の解決方法を探しました。</p>
+<h3 id="対策："><a href="#対策：" class="headerlink" title="対策："></a>対策：</h3><p>①管理者権限でコマンドプロンプトを起動する</p>
+<p>②下記コマンドを入力する</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">CD C:\Program Files (x86)\Microsoft\Edge\Application\83.0.478.58\Installer</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">setup.exe <span class="attr">--uninstall</span> <span class="attr">--system-level</span> <span class="attr">--verbose-logging</span> <span class="attr">--force-uninstall</span></span><br></pre></td></tr></table></figure>
+
+<p>参照資料<br><a target="_blank" rel="noopener" href="https://find366.com/windows10-chromium-microsoft-edge-uninstall/">https://find366.com/windows10-chromium-microsoft-edge-uninstall/</a><br><a target="_blank" rel="noopener" href="https://mspoweruser.com/how-to-uninstall-microsoft-edge-in-windows-10/">https://mspoweruser.com/how-to-uninstall-microsoft-edge-in-windows-10/</a></p>
+
+    </div>
+
+    
+        <hr class="fhr">
+        <div id="vcomments"></div>
+    
+</div>
+    <div class="footer" id="footer">
+    <p><h4>Copyright © 2020 | Author: YUJA | Theme By <a class="theme-author" target="_blank" rel="noopener" href="https://github.com/Xunzhuo/hexo-theme-coder" style="font-size:14px; color: #969696">Coder</a></h4>
+    <label class="el-switch el-switch-blue el-switch-sm" style="vertical-align: sub;">
+        <input type="checkbox" name="switch" id="update_style">
+        <span class="el-switch-style"></span>
+    </label>
+    <!--         <script type="text/javascript">
+    var cnzz_protocol = (("https:" == document.location.protocol) ? "https://" : "http://");
+    document.write(unescape("%3Cspan id='cnzz_stat_icon_1278548644'%3E%3C/span%3E%3Cscript src='" + cnzz_protocol + "v1.cnzz.com/stat.php%3Fid%3D1278548644%26show%3Dpic1' type='text/javascript'%3E%3C/script%3E"));
+    </script> -->
+</p>
+</div>
+<input type="hidden" id="web_style" value="black">
+<input type="hidden" id="valine_appid" value="DLlHsuAdkXKmDpp0LExYHXN7-gzGzoHsz">
+<input type="hidden" id="valine_appKey" value="Uu98YBgPhDKkXrjNRDYVFjXM">
+<input type="hidden" id="placeholder" value="文字を入力してください">
+<input type="hidden" id="lang" value="ja">
+
+<script src="/libs/jquery.min.js"></script>
+
+
+<script src="/libs/highlight/highlight.pack.js"></script>
+
+
+<script src="/js/js.js"></script>
+
+<style type="text/css">
+.v * {
+color: #698fca;
+}
+.v .vlist .vcard .vhead .vsys {
+color: #3a3e4a;
+}
+.v .vlist .vcard .vh .vmeta .vat {
+color: #638fd5;
+}
+.v .vlist .vcard .vhead .vnick {
+color: #6ba1ff;
+}
+.v a {
+color: #8696b1;
+}
+.v .vlist .vcard .vhead .vnick:hover {
+color: #669bfc;
+}
+</style>
+    <script type="text/javascript" color="173,174,173" opacity='1' zIndex="-2" count="99" src="//cdn.bootcss.com/canvas-nest.js/1.0.0/canvas-nest.min.js"></script>
+</body>
+</html>
