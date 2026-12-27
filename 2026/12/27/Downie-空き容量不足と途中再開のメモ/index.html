@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <!-- Theme: Coder (MIT) https://github.com/Xunzhuo/hexo-theme-coder -->
+    
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="renderer" content="webkit">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+     <link rel="shortcut icon" href= /img/favicon.ico >
+    <title>Downieで大きな動画のダウンロードが止まるときのメモ（空き容量不足・途中再開） | 横展開の川</title>
+    <meta name="description" content="Macの動画ダウンロードアプリDownieで、約20GBの動画が途中で止まったときの記録。空き容量があるように見えるのに容量不足になる問題と、途中から再開できない問題を、それぞれ対策とあわせてまとめました。">
+    <link rel="canonical" href="https://aliensou.github.io/2026/12/27/Downie-%E7%A9%BA%E3%81%8D%E5%AE%B9%E9%87%8F%E4%B8%8D%E8%B6%B3%E3%81%A8%E9%80%94%E4%B8%AD%E5%86%8D%E9%96%8B%E3%81%AE%E3%83%A1%E3%83%A2/">
+    
+    <meta property="og:site_name" content="横展開の川">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Downieで大きな動画のダウンロードが止まるときのメモ（空き容量不足・途中再開） | 横展開の川">
+    <meta property="og:description" content="Macの動画ダウンロードアプリDownieで、約20GBの動画が途中で止まったときの記録。空き容量があるように見えるのに容量不足になる問題と、途中から再開できない問題を、それぞれ対策とあわせてまとめました。">
+    <meta property="og:url" content="https://aliensou.github.io/2026/12/27/Downie-%E7%A9%BA%E3%81%8D%E5%AE%B9%E9%87%8F%E4%B8%8D%E8%B6%B3%E3%81%A8%E9%80%94%E4%B8%AD%E5%86%8D%E9%96%8B%E3%81%AE%E3%83%A1%E3%83%A2/">
+    <meta property="og:image" content="https://aliensou.github.io/img/m.png">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary">
+    <meta property="article:published_time" content="2026-12-27T19:00:00+09:00">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Downieで大きな動画のダウンロードが止まるときのメモ（空き容量不足・途中再開）","description":"Macの動画ダウンロードアプリDownieで、約20GBの動画が途中で止まったときの記録。空き容量があるように見えるのに容量不足になる問題と、途中から再開できない問題を、それぞれ対策とあわせてまとめました。","inLanguage":"ja","url":"https://aliensou.github.io/2026/12/27/Downie-%E7%A9%BA%E3%81%8D%E5%AE%B9%E9%87%8F%E4%B8%8D%E8%B6%B3%E3%81%A8%E9%80%94%E4%B8%AD%E5%86%8D%E9%96%8B%E3%81%AE%E3%83%A1%E3%83%A2/","mainEntityOfPage":"https://aliensou.github.io/2026/12/27/Downie-%E7%A9%BA%E3%81%8D%E5%AE%B9%E9%87%8F%E4%B8%8D%E8%B6%B3%E3%81%A8%E9%80%94%E4%B8%AD%E5%86%8D%E9%96%8B%E3%81%AE%E3%83%A1%E3%83%A2/","image":"https://aliensou.github.io/img/m.png","datePublished":"2026-12-27T19:00:00+09:00","author":{"@type":"Person","name":"YUJA","url":"https://aliensou.github.io/about/"}}</script>
+    
+<link rel="stylesheet" href="/libs/highlight/styles/monokai-sublime.css">
+
+    
+<link rel="stylesheet" href="/libs/font-awesome/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="/css/style.css?v=5ac269f2">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-S3520FEFPG"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S3520FEFPG');
+    </script>
+    
+    <link rel="alternate" hreflang="ja" href="https://aliensou.github.io/2026/12/27/Downie-%E7%A9%BA%E3%81%8D%E5%AE%B9%E9%87%8F%E4%B8%8D%E8%B6%B3%E3%81%A8%E9%80%94%E4%B8%AD%E5%86%8D%E9%96%8B%E3%81%AE%E3%83%A1%E3%83%A2/">
+    <link rel="alternate" hreflang="en" href="https://aliensou.github.io/en/2026/12/27/downie-large-download-stops/">
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body id="bodyx">
+    <div class="hd posts">
+    <a href="/"><i class="fa fa-home
+ replay-btn" aria-hidden="true"></i></a>
+    <div class="post-title">
+        <p>
+            Downieで大きな動画のダウンロードが止まるときのメモ（空き容量不足・途中再開）
+        </p>
+        <hr>
+    </div>
+    <div class="post-content">
+        <h1 id="Downieで大きな動画のダウンロードが止まるときのメモ"><a href="#Downieで大きな動画のダウンロードが止まるときのメモ" class="headerlink" title="Downieで大きな動画のダウンロードが止まるときのメモ"></a>Downieで大きな動画のダウンロードが止まるときのメモ</h1><p>2026&#x2F;12&#x2F;27</p>
+<blockquote>
+<p>空き容量不足と、途中からの再開</p>
+</blockquote>
+<hr>
+<h2 id="前提"><a href="#前提" class="headerlink" title="前提"></a>前提</h2><p>・Mac mini（M4）、macOS 26</p>
+<p>・Downie 4.13.9</p>
+<p>・Time Machineで外付けディスクにバックアップしている</p>
+<p>・ダウンロードするファイルは約20.85GB</p>
+<h1 id="①-空き容量があるのに「容量不足」になる"><a href="#①-空き容量があるのに「容量不足」になる" class="headerlink" title="① 空き容量があるのに「容量不足」になる"></a>① 空き容量があるのに「容量不足」になる</h1><h2 id="💦問題"><a href="#💦問題" class="headerlink" title="💦問題"></a>💦問題</h2><p>ダウンロードの途中で、ストレージの空き容量が足りないというエラーが出て止まりました。</p>
+<p>システム設定で見ると約69GB空いているので、20.85GBのファイルなら入るはずです。</p>
+<p>ところが、ディスクユーティリティで見ると、本当に空いているのは20.27GBだけでした。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>システム設定</th>
+<th>ディスクユーティリティ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>使用済み</td>
+<td>425.31GB</td>
+<td>474.11GB</td>
+</tr>
+<tr>
+<td>空き</td>
+<td>69.07GB</td>
+<td><strong>20.27GB</strong></td>
+</tr>
+</tbody></table>
+<p>そこで不要なファイルを約160GB削除しましたが、本当の空きは増えず、18.67GBでした。</p>
+<p>調べてみると、Time Machineの「ローカルスナップショット」が8個残っていました。削除したファイルも、この中に残っていたようです。</p>
+<p>Appleの説明では、スナップショットが使っている容量は「空き容量」に含めて表示されます。システム設定の数字だけを見ても、実際の空きは分かりません。</p>
+<h2 id="💭対策"><a href="#💭対策" class="headerlink" title="💭対策"></a>💭対策</h2><p>①ディスクユーティリティを開き、メニューバーの「表示」から、すべてのデバイスを表示する</p>
+<p>②左側で「コンテナ」を選び、本当の空き容量を確認する</p>
+<p>③足りなければ「Macintosh HD - Data」を選び、「表示」→「APFSスナップショットを表示」を選ぶ</p>
+<p>④種類がTime Machineのスナップショットだけを選んで削除する</p>
+<p>⑤もう一度「コンテナ」の空き容量を確認してから、ダウンロードをやり直す</p>
+<p>※削除したスナップショットは元に戻せません。消したばかりのファイルを戻したくなる可能性があれば、新しいスナップショットは残しておきます。</p>
+<p>※「com.apple.os.update」で始まるものはシステム用なので、触りません。</p>
+<p>急がない場合は、何もしなくても構いません。ローカルスナップショットは、基本的に24時間で自動的に削除されます。</p>
+<h1 id="②-途中から再開できない"><a href="#②-途中から再開できない" class="headerlink" title="② 途中から再開できない"></a>② 途中から再開できない</h1><h2 id="💦問題-1"><a href="#💦問題-1" class="headerlink" title="💦問題"></a>💦問題</h2><p>エラーで止まったあとにもう一度ダウンロードすると、235MBまで進んでいたファイルが116.5MBに戻っていました。続きからではなく、最初からやり直しになったようです。</p>
+<p>Downieには一時停止ボタンがあります。ただ、エラーで止まったあとに続きから再開できるという説明は、公式の更新履歴では見つかりませんでした。</p>
+<p>Downieから保存したJSONファイルを開くと、ダウンロード元のURLが入っていました。これを別のソフトに渡せばよいと考えましたが、URLには次の値が付いていました。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>値</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>size</td>
+<td>約20.85GB</td>
+</tr>
+<tr>
+<td>response_limit</td>
+<td>約351MB</td>
+</tr>
+</tbody></table>
+<p>名前から考えると、このURLで取得できるのは全体の約1.7%までのようです。有効期限も付いているので、このURLを別のソフトに渡しても、最後までダウンロードするのは難しそうです。</p>
+<h2 id="💭対策-1"><a href="#💭対策-1" class="headerlink" title="💭対策"></a>💭対策</h2><p>途中からの再開に対応した「JDownloader 2」を使い、JSONの中のURLではなく、元のページのURLを渡します。</p>
+<p>①ターミナルで下記コマンドを入力し、JDownloader 2をインストールする</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">brew install <span class="attr">--cask</span> jdownloader</span><br></pre></td></tr></table></figure>
+
+<p>②Downie側のダウンロードを止める</p>
+<p>③ブラウザで元のページを開き、アドレスバーのURLをコピーする</p>
+<p>④JDownloader 2の「LinkGrabber」タブに貼り付けて、ダウンロードを始める</p>
+<p>⑤100MBほど進んだところで一度止めて、続きから再開できるか確認する</p>
+<p>※再開できるかどうかは、ダウンロード元のサイトやアカウントの種類によって変わります。大きなファイルは、⑤を先に試しておくと安心です。</p>
+<p>※Downieで途中まで保存した分は引き継げません。</p>
+<h2 id="👀参照"><a href="#👀参照" class="headerlink" title="👀参照"></a>👀参照</h2><p>・Time Machineのローカルスナップショットについて</p>
+<p><a target="_blank" rel="noopener" href="https://support.apple.com/ja-jp/102154">https://support.apple.com/ja-jp/102154</a></p>
+<p>・ディスクユーティリティでAPFSスナップショットを表示・削除する</p>
+<p><a target="_blank" rel="noopener" href="https://support.apple.com/ja-jp/guide/disk-utility/dskuf82354dc/mac">https://support.apple.com/ja-jp/guide/disk-utility/dskuf82354dc/mac</a></p>
+<p>・Downie 4の更新履歴</p>
+<p><a target="_blank" rel="noopener" href="https://software.charliemonroe.net/trial/downie/v4/rnotes.html">https://software.charliemonroe.net/trial/downie/v4/rnotes.html</a></p>
+<p>・HomebrewのJDownloader</p>
+<p><a target="_blank" rel="noopener" href="https://formulae.brew.sh/cask/jdownloader">https://formulae.brew.sh/cask/jdownloader</a></p>
+
+    </div>
+
+    
+        <hr class="fhr">
+        <div id="vcomments"></div>
+    
+</div>
+    <div class="footer" id="footer">
+    
+    <p><h4>Copyright © 2020 | Author: YUJA</h4>
+    <a class="lang-switch" href="/en/2026/12/27/downie-large-download-stops/" lang="en" hreflang="en">English</a>
+    <!--         <script type="text/javascript">
+    var cnzz_protocol = (("https:" == document.location.protocol) ? "https://" : "http://");
+    document.write(unescape("%3Cspan id='cnzz_stat_icon_1278548644'%3E%3C/span%3E%3Cscript src='" + cnzz_protocol + "v1.cnzz.com/stat.php%3Fid%3D1278548644%26show%3Dpic1' type='text/javascript'%3E%3C/script%3E"));
+    </script> -->
+</p>
+</div>
+<input type="hidden" id="valine_appid" value="DLlHsuAdkXKmDpp0LExYHXN7-gzGzoHsz">
+<input type="hidden" id="valine_appKey" value="Uu98YBgPhDKkXrjNRDYVFjXM">
+<input type="hidden" id="placeholder" value="文字を入力してください">
+<input type="hidden" id="lang" value="ja">
+
+<script src="/libs/jquery.min.js"></script>
+
+
+<script src="/libs/highlight/highlight.pack.js"></script>
+
+
+<script src="https://unpkg.com/valine/dist/Valine.min.js"></script>
+
+<script src="/js/js.js?v=5ac269f2"></script>
+
+<script data-goatcounter="https://yuja.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+<style type="text/css">
+.v * {
+color: #698fca;
+}
+.v .vlist .vcard .vhead .vsys {
+color: #3a3e4a;
+}
+.v .vlist .vcard .vh .vmeta .vat {
+color: #638fd5;
+}
+.v .vlist .vcard .vhead .vnick {
+color: #6ba1ff;
+}
+.v a {
+color: #8696b1;
+}
+.v .vlist .vcard .vhead .vnick:hover {
+color: #669bfc;
+}
+</style>
+    <script type="text/javascript" color="173,174,173" opacity='1' zIndex="-2" count="99" src="/libs/canvas-nest/canvas-nest.min.js"></script>
+</body>
+</html>
