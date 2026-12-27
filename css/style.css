@@ -948,18 +948,12 @@ a {
     padding: 0 48px;
   }
 }
-.visits {
-  margin-bottom: 16px;
-  font-size: 14px;
-}
-.visits[hidden] {
-  display: none;
-}
-.visits .fa {
-  margin-right: 8px;
-}
-.visits b {
-  font-size: 16px;
+@media screen and (max-width: 480px) {
+  .footer h4 {
+    font-size: 2.9vw;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
 }
 .lang-switch {
   display: inline-block;
