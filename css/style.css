@@ -1303,7 +1303,7 @@ label.el-checkbox {
   margin-top: -15px;
   margin-bottom: -15px;
 }
-.vcomments {
+.giscus {
   margin-top: 20px;
 }
 @media screen and (max-width: 800px) {

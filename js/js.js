@@ -1,18 +1,3 @@
-var valine_appid = $("#valine_appid").val();
-var valine_appKey = $("#valine_appKey").val();
-var placeholder = $("#placeholder").val();
-var lang = $("#lang").val();
-
-// 评论服务加载不到时，不影响页面的其他功能
-if (window.Valine && document.getElementById("vcomments")) new Valine({
-    el: '#vcomments',
-    appId: valine_appid,
-    appKey: valine_appKey,
-    placeholder: placeholder,
-    avatar: "robohash",
-    lang: lang
-})
-
 document.addEventListener('DOMContentLoaded', (event) => {
     document.querySelectorAll('pre').forEach((block) => {
         hljs.highlightBlock(block);
