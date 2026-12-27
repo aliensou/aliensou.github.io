@@ -1,10 +1,10 @@
-var web_style = $("#web_style").val();
 var valine_appid = $("#valine_appid").val();
 var valine_appKey = $("#valine_appKey").val();
 var placeholder = $("#placeholder").val();
 var lang = $("#lang").val();
 
-new Valine({
+// 评论服务加载不到时，不影响页面的其他功能
+if (window.Valine && document.getElementById("vcomments")) new Valine({
     el: '#vcomments',
     appId: valine_appid,
     appKey: valine_appKey,
@@ -19,49 +19,17 @@ document.addEventListener('DOMContentLoaded', (event) => {
     });
 });
 
-function setCookie(key, value) {
-    localStorage.setItem(key, value);
-}
-
-function getCookie(key) {
-    var data = localStorage.getItem(key);
-    return data
-}
-
-function updateStyle() {
-    if (getCookie("style") == "white") {
-        $("#footer").attr("style", "color: #969696;");
-        $(".flink").attr("style", "color: #969696;");
-        $(".ba").attr("style", "color: #969696;");
-        $("#bodyx").attr("class", "bg_while");
-        $("#update_style").attr('checked', false);
-    } else {
-        $("#footer").attr("style", "");
-        $(".flink").attr("style", "");
-        $("#bodyx").attr("class", "");
-        $(".ba").attr("style", "");
-        $("#update_style").attr('checked', true);
-    }
-}
-
-if (getCookie("style") == null) {
-    setCookie("style", web_style)
-    updateStyle();
-} else if (getCookie("style") == "white") {
-    setCookie("style", "white")
-    updateStyle();
-} else if (getCookie("style") == "black") {
-    setCookie("style", "black")
-    updateStyle();
-}
-
-$("#update_style").change(function() {
-    var style = $("#update_style").is(':checked');
-    if (style) {
-        setCookie("style", "black")
-        updateStyle();
-    } else {
-        setCookie("style", "white")
-        updateStyle();
-    }
-});
+// 首页访问量。取不到数字时保持隐藏
+(function () {
+    var box = document.getElementById("visits");
+    if (!box || !window.fetch) return;
+    fetch(box.dataset.url).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+    }).then(function (d) {
+        var n = parseInt(String(d.count).replace(/\D/g, ""), 10);
+        if (isNaN(n)) return;
+        box.querySelector("b").textContent = (n + Number(box.dataset.base)).toLocaleString("en-US");
+        box.hidden = false;
+    }).catch(function () {});
+})();

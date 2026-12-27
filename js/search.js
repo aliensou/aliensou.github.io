@@ -49,7 +49,8 @@ var searchFunc = function (path, search_id, content_id) {
                 }
                 // 0x04. perform local searching
                 datas.forEach(function (data) {
-                    var isMatch = true;
+                    // 只搜索当前语言的文章
+                    var isMatch = /^\/en\//.test(data.url) === (document.documentElement.lang === 'en');
                     var content_index = [];
                     if (!data.title || data.title.trim() === '') {
                         data.title = "Untitled";
@@ -90,7 +91,7 @@ var searchFunc = function (path, search_id, content_id) {
                     }
                 });
                 if (str.indexOf('<li>') === -1) {
-                    return $resultContent.innerHTML = BTN + "<ul><span class='local-search-empty'>We didn't find any results for the search, please try other keywords.<span></ul>";
+                    return $resultContent.innerHTML = BTN + "<ul><span class='local-search-empty'>" + $input.dataset.empty + "</span></ul>";
                 }
                 $resultContent.innerHTML = BTN + str;
             });

@@ -935,6 +935,40 @@ a {
   background-color: #fff;
   color: #696969;
 }
+.bg_while .footer,
+.bg_while .flink,
+.bg_while .ba {
+  color: #696969;
+}
+.bg_while .post-content li {
+  font-weight: normal;
+}
+@media screen and (min-width: 801px) {
+  .posts .post-title p {
+    padding: 0 48px;
+  }
+}
+.visits {
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.visits[hidden] {
+  display: none;
+}
+.visits .fa {
+  margin-right: 8px;
+}
+.visits b {
+  font-size: 16px;
+}
+.lang-switch {
+  display: inline-block;
+  padding: 4px 16px;
+  border: 1px solid currentColor;
+  border-radius: 16px;
+  font-size: 14px;
+  color: inherit;
+}
 .el-radio,
 .el-checkbox {
   position: relative;
