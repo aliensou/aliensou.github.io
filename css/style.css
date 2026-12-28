@@ -59,20 +59,6 @@ a:hover {
   margin-left: 24px;
   white-space: nowrap;
 }
-.backdrop {
-  position: fixed;
-  z-index: -1;
-  left: 50%;
-  top: 50%;
-  width: 70vw;
-  height: 70vw;
-  max-width: 560px;
-  max-height: 560px;
-  transform: translate(-50%, -50%);
-  background: no-repeat center/contain;
-  opacity: 0.16;
-  pointer-events: none;
-}
 .breadcrumb {
   padding: 8px 15px;
   list-style: none;
