@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <!-- Theme: Coder (MIT) https://github.com/Xunzhuo/hexo-theme-coder -->
+    
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="renderer" content="webkit">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+     <link rel="shortcut icon" href= /img/favicon.ico >
+    <title>Iceでメニューバーのアイコンをドラッグできないときのメモ（macOS 26・Thaw 2） | 横展開の川</title>
+    <meta name="description" content="macOS 26で、メニューバー管理アプリIce 0.11.12の「Menu Bar Layout」が空になり、隠すアイコンをドラッグで選べない問題の記録。Iceから派生したThaw 2へ切り替える手順をまとめました。">
+    <link rel="canonical" href="https://aliensou.github.io/2026/12/29/Ice-%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%90%E3%83%BC%E3%81%AE%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%E3%82%92%E3%83%89%E3%83%A9%E3%83%83%E3%82%B0%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E3%81%A8%E3%81%8D%E3%81%AE%E3%83%A1%E3%83%A2/">
+    
+    <meta property="og:site_name" content="横展開の川">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Iceでメニューバーのアイコンをドラッグできないときのメモ（macOS 26・Thaw 2） | 横展開の川">
+    <meta property="og:description" content="macOS 26で、メニューバー管理アプリIce 0.11.12の「Menu Bar Layout」が空になり、隠すアイコンをドラッグで選べない問題の記録。Iceから派生したThaw 2へ切り替える手順をまとめました。">
+    <meta property="og:url" content="https://aliensou.github.io/2026/12/29/Ice-%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%90%E3%83%BC%E3%81%AE%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%E3%82%92%E3%83%89%E3%83%A9%E3%83%83%E3%82%B0%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E3%81%A8%E3%81%8D%E3%81%AE%E3%83%A1%E3%83%A2/">
+    <meta property="og:image" content="https://aliensou.github.io/2026/12/29/Ice-%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%90%E3%83%BC%E3%81%AE%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%E3%82%92%E3%83%89%E3%83%A9%E3%83%83%E3%82%B0%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E3%81%A8%E3%81%8D%E3%81%AE%E3%83%A1%E3%83%A2/ice-menu-bar-layout-empty.png">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary">
+    <meta property="article:published_time" content="2026-12-29T11:50:00+09:00">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Iceでメニューバーのアイコンをドラッグできないときのメモ（macOS 26・Thaw 2）","description":"macOS 26で、メニューバー管理アプリIce 0.11.12の「Menu Bar Layout」が空になり、隠すアイコンをドラッグで選べない問題の記録。Iceから派生したThaw 2へ切り替える手順をまとめました。","inLanguage":"ja","url":"https://aliensou.github.io/2026/12/29/Ice-%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%90%E3%83%BC%E3%81%AE%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%E3%82%92%E3%83%89%E3%83%A9%E3%83%83%E3%82%B0%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E3%81%A8%E3%81%8D%E3%81%AE%E3%83%A1%E3%83%A2/","mainEntityOfPage":"https://aliensou.github.io/2026/12/29/Ice-%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%90%E3%83%BC%E3%81%AE%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%E3%82%92%E3%83%89%E3%83%A9%E3%83%83%E3%82%B0%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E3%81%A8%E3%81%8D%E3%81%AE%E3%83%A1%E3%83%A2/","image":"https://aliensou.github.io/2026/12/29/Ice-%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%90%E3%83%BC%E3%81%AE%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%E3%82%92%E3%83%89%E3%83%A9%E3%83%83%E3%82%B0%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E3%81%A8%E3%81%8D%E3%81%AE%E3%83%A1%E3%83%A2/ice-menu-bar-layout-empty.png","datePublished":"2026-12-29T11:50:00+09:00","author":{"@type":"Person","name":"YUJA","url":"https://aliensou.github.io/about/"}}</script>
+    
+<link rel="stylesheet" href="/libs/highlight/styles/monokai-sublime.css">
+
+    
+<link rel="stylesheet" href="/libs/font-awesome/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="/css/style.css?v=2d287b6a">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-S3520FEFPG"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S3520FEFPG');
+    </script>
+    
+    <link rel="alternate" hreflang="ja" href="https://aliensou.github.io/2026/12/29/Ice-%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%90%E3%83%BC%E3%81%AE%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%E3%82%92%E3%83%89%E3%83%A9%E3%83%83%E3%82%B0%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E3%81%A8%E3%81%8D%E3%81%AE%E3%83%A1%E3%83%A2/">
+    <link rel="alternate" hreflang="en" href="https://aliensou.github.io/en/2026/12/29/ice-menu-bar-layout-empty/">
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body id="bodyx">
+    <div class="hd posts">
+    <a href="/"><i class="fa fa-home
+ replay-btn" aria-hidden="true"></i></a>
+    <div class="post-title">
+        <h1>
+            Iceでメニューバーのアイコンをドラッグできないときのメモ（macOS 26・Thaw 2）
+        </h1>
+        <hr>
+    </div>
+    <div class="post-content">
+        <p>2026&#x2F;12&#x2F;29</p>
+<blockquote>
+<p>メニューバーのアイコンを、ドラッグで隠せない</p>
+</blockquote>
+<hr>
+<h2 id="前提"><a href="#前提" class="headerlink" title="前提"></a>前提</h2><p>・Mac mini（M4 Pro）、macOS Tahoe 26.6.1</p>
+<p>・Ice 0.11.12（メニューバーのアイコンを整理する無料アプリ）</p>
+<h2 id="💦問題"><a href="#💦問題" class="headerlink" title="💦問題"></a>💦問題</h2><p>Iceの設定画面「Menu Bar Layout」では、アイコンをドラッグして、表示するものと隠すものを分けられるはずです。</p>
+<p>ところが、「Visible Section」も「Hidden Section」も空のままで、ドラッグするアイコンが1つも出てきません。</p>
+<p><img src="/2026/12/29/Ice-%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%90%E3%83%BC%E3%81%AE%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%E3%82%92%E3%83%89%E3%83%A9%E3%83%83%E3%82%B0%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E3%81%A8%E3%81%8D%E3%81%AE%E3%83%A1%E3%83%A2/ice-menu-bar-layout-empty.png" alt="IceのMenu Bar Layout画面。Visible SectionとHidden Sectionのどちらにもアイコンが表示されていない" loading="lazy"></p>
+<p>調べてみると、macOS 26にしてから同じ状態になったという報告が、ほかにもありました。操作の間違いではなく、Ice 0.11.12がmacOS 26に対応しきれていないようです。</p>
+<p>Iceから派生した別のアプリ「IceMelt」の説明によると、macOS 26では、メニューバーのアイコンがまとめてコントロールセンターのものとして扱われます。これが関係しているのかもしれません。</p>
+<p>Iceには、macOS 26向けのベータ版（0.11.13 Beta 2）もあります。ただ、ベータ版でもアイコンが表示されないという報告が残っています。</p>
+<h2 id="💭対策"><a href="#💭対策" class="headerlink" title="💭対策"></a>💭対策</h2><p>Iceから派生した「Thaw」に切り替えます。macOS 26で使うのは、Thaw 3ではなく<strong>Thaw 2</strong>です。</p>
+<p>①Iceの設定画面で「About」を開き、「Quit Ice」で終了する</p>
+<p>②ターミナルで下記コマンドを入力し、Thaw 2をインストールする</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">brew install thaw-app/tap/thaw@2</span><br></pre></td></tr></table></figure>
+
+<p>③Thawを開き、「アクセシビリティ」の権限を許可する</p>
+<p>④Thawの設定画面で「Menu Bar Layout」を開き、隠したいアイコンを「Hidden」へドラッグする</p>
+<p>※「@2」を付けずに「brew install thaw」と入力すると、macOS 27用のThaw 3が入ります。</p>
+<p>※Homebrewを使わない場合は、ThawのReleasesページから2.xの「Thaw.dmg」をダウンロードします。</p>
+<p>※「画面収録」の権限は、許可しなくてもアイコンを隠せます。</p>
+<p>※メニューバーを自動的に隠す設定にしていると、Thawではアイコンを並べ替えられません。並べ替える間だけ、この設定をオフにします。</p>
+<p>※手順は、2026&#x2F;12&#x2F;29時点の公式ドキュメントをもとにまとめました。</p>
+<h2 id="🌊横展開"><a href="#🌊横展開" class="headerlink" title="🌊横展開"></a>🌊横展開</h2><p>・OSを新しくしたあとにアプリの画面が空になったときは、設定を何度もやり直す前に、アプリのバージョンとOSの対応状況を確認します。</p>
+<p>・更新が止まっているオープンソースのアプリは、GitHubのIssuesを見ると、対応を引き継いだ派生版が見つかることがあります。</p>
+<p>・Homebrewでインストールするときは、最新版が自分のOSに対応しているとは限りません。先に対応表を見て、必要ならバージョンを指定します。</p>
+<h2 id="👀参照"><a href="#👀参照" class="headerlink" title="👀参照"></a>👀参照</h2><p>・Ice 0.11.12のLayoutが空になるという報告（TidBITS Talk）</p>
+<p><a target="_blank" rel="noopener" href="https://talk.tidbits.com/t/bartender-6-on-tahoe-being-problematic/32061">https://talk.tidbits.com/t/bartender-6-on-tahoe-being-problematic/32061</a></p>
+<p>・ベータ版でもアイコンが表示されないという報告（Ice Issue #679）</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/jordanbaird/Ice/issues/679">https://github.com/jordanbaird/Ice/issues/679</a></p>
+<p>・IceMelt</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/pnikolaidis/icemelt">https://github.com/pnikolaidis/icemelt</a></p>
+<p>・Thawのバージョンと対応OS</p>
+<p><a target="_blank" rel="noopener" href="https://getthaw.app/docs/thaw/versions">https://getthaw.app/docs/thaw/versions</a></p>
+<p>・Thawの権限</p>
+<p><a target="_blank" rel="noopener" href="https://getthaw.app/docs/thaw/permissions">https://getthaw.app/docs/thaw/permissions</a></p>
+<p>・Thawのよくある問題</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/thaw-app/Thaw/blob/development/FREQUENT_ISSUES.md">https://github.com/thaw-app/Thaw/blob/development/FREQUENT_ISSUES.md</a></p>
+<p>・ThawのReleasesページ</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/thaw-app/Thaw/releases">https://github.com/thaw-app/Thaw/releases</a></p>
+
+    </div>
+
+    
+        <hr class="fhr">
+        <div class="giscus"></div>
+        <script src="https://giscus.app/client.js"
+            data-repo="aliensou/aliensou.github.io"
+            data-repo-id="MDEwOlJlcG9zaXRvcnk1MDMzNTE4OA=="
+            data-category="Announcements"
+            data-category-id="DIC_kwDOAwAN1M4DOfHf"
+            data-mapping="specific"
+            data-term="2026/12/29/Ice-メニューバーのアイコンをドラッグできないときのメモ"
+            data-strict="1"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="top"
+            data-theme="dark"
+            data-lang="ja"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async></script>
+    
+</div>
+    <div class="footer" id="footer">
+    
+    <p><h4>Copyright © 2020 | Author: YUJA</h4>
+    <a class="lang-switch" href="/en/2026/12/29/ice-menu-bar-layout-empty/" lang="en" hreflang="en">English</a>
+    <!--         <script type="text/javascript">
+    var cnzz_protocol = (("https:" == document.location.protocol) ? "https://" : "http://");
+    document.write(unescape("%3Cspan id='cnzz_stat_icon_1278548644'%3E%3C/span%3E%3Cscript src='" + cnzz_protocol + "v1.cnzz.com/stat.php%3Fid%3D1278548644%26show%3Dpic1' type='text/javascript'%3E%3C/script%3E"));
+    </script> -->
+</p>
+</div>
+
+<script src="/libs/jquery.min.js"></script>
+
+
+<script src="/libs/highlight/highlight.pack.js"></script>
+
+<script src="/js/js.js?v=2d287b6a"></script>
+
+<script data-goatcounter="https://yuja.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+
+    <script type="text/javascript" color="173,174,173" opacity='1' zIndex="-2" count="99" src="/libs/canvas-nest/canvas-nest.min.js"></script>
+</body>
+</html>
