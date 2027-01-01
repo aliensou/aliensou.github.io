@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Theme: Coder (MIT) https://github.com/Xunzhuo/hexo-theme-coder -->
+    
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="renderer" content="webkit">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+     <link rel="shortcut icon" href= /img/favicon.ico >
+    <title>Getting Exam Dates from a Members&#39; Site into the iPhone Calendar (Mac, iCloud, Shortcuts) | 横展開の川</title>
+    <meta name="description" content="Notes on turning exam dates posted on a members&#39; site into calendar events: a Mac script writes a CSV, and iCloud Drive and an iPhone shortcut do the rest. Also covers the effort it took and the ideas I had the next day for simplifying it.">
+    <link rel="canonical" href="https://aliensou.github.io/en/2027/01/01/exam-dates-to-iphone-calendar/">
+    
+    <meta property="og:site_name" content="横展開の川">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Getting Exam Dates from a Members&#39; Site into the iPhone Calendar (Mac, iCloud, Shortcuts) | 横展開の川">
+    <meta property="og:description" content="Notes on turning exam dates posted on a members&#39; site into calendar events: a Mac script writes a CSV, and iCloud Drive and an iPhone shortcut do the rest. Also covers the effort it took and the ideas I had the next day for simplifying it.">
+    <meta property="og:url" content="https://aliensou.github.io/en/2027/01/01/exam-dates-to-iphone-calendar/">
+    <meta property="og:image" content="https://aliensou.github.io/2027/01/01/%E4%BC%9A%E5%93%A1%E3%82%B5%E3%82%A4%E3%83%88%E3%81%AE%E8%A9%A6%E9%A8%93%E6%97%A5%E7%A8%8B%E3%82%92iPhone%E3%81%AE%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E3%81%AB%E5%85%A5%E3%82%8C%E3%82%8B%E3%83%A1%E3%83%A2/shortcut-describe.png">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta property="article:published_time" content="2027-01-01T13:10:00+09:00">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Getting Exam Dates from a Members' Site into the iPhone Calendar (Mac, iCloud, Shortcuts)","description":"Notes on turning exam dates posted on a members' site into calendar events: a Mac script writes a CSV, and iCloud Drive and an iPhone shortcut do the rest. Also covers the effort it took and the ideas I had the next day for simplifying it.","inLanguage":"en","url":"https://aliensou.github.io/en/2027/01/01/exam-dates-to-iphone-calendar/","mainEntityOfPage":"https://aliensou.github.io/en/2027/01/01/exam-dates-to-iphone-calendar/","image":"https://aliensou.github.io/2027/01/01/%E4%BC%9A%E5%93%A1%E3%82%B5%E3%82%A4%E3%83%88%E3%81%AE%E8%A9%A6%E9%A8%93%E6%97%A5%E7%A8%8B%E3%82%92iPhone%E3%81%AE%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E3%81%AB%E5%85%A5%E3%82%8C%E3%82%8B%E3%83%A1%E3%83%A2/shortcut-describe.png","datePublished":"2027-01-01T13:10:00+09:00","author":{"@type":"Person","name":"YUJA","url":"https://aliensou.github.io/en/about/"}}</script>
+    
+<link rel="stylesheet" href="/libs/highlight/styles/monokai-sublime.css">
+
+    
+<link rel="stylesheet" href="/libs/font-awesome/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="/css/style.css?v=2d287b6a">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-S3520FEFPG"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S3520FEFPG');
+    </script>
+    
+    <link rel="alternate" hreflang="en" href="https://aliensou.github.io/en/2027/01/01/exam-dates-to-iphone-calendar/">
+    <link rel="alternate" hreflang="ja" href="https://aliensou.github.io/2027/01/01/%E4%BC%9A%E5%93%A1%E3%82%B5%E3%82%A4%E3%83%88%E3%81%AE%E8%A9%A6%E9%A8%93%E6%97%A5%E7%A8%8B%E3%82%92iPhone%E3%81%AE%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E3%81%AB%E5%85%A5%E3%82%8C%E3%82%8B%E3%83%A1%E3%83%A2/">
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body id="bodyx" class="bg_while">
+    <div class="hd posts">
+    <a href="/en/"><i class="fa fa-home
+ replay-btn" aria-hidden="true"></i></a>
+    <div class="post-title">
+        <h1>
+            Getting Exam Dates from a Members&#39; Site into the iPhone Calendar (Mac, iCloud, Shortcuts)
+        </h1>
+        <hr>
+    </div>
+    <div class="post-content">
+        <p>2027&#x2F;01&#x2F;01</p>
+<blockquote>
+<p>Exam dates should go into the calendar without my copying them by hand</p>
+</blockquote>
+<hr>
+<h2 id="Background"><a href="#Background" class="headerlink" title="Background"></a>Background</h2><ul>
+<li><p>Mac mini (M4), Python 3, Playwright (a library that automates a browser)</p>
+</li>
+<li><p>iPhone Air, iOS 27</p>
+</li>
+<li><p>The Mac and the iPhone use the same iCloud account</p>
+</li>
+<li><p>The exam dates are posted as notices on a members’ site that requires a login</p>
+</li>
+</ul>
+<h1 id="①-Yesterday-collect-on-the-Mac-add-on-the-iPhone"><a href="#①-Yesterday-collect-on-the-Mac-add-on-the-iPhone" class="headerlink" title="① Yesterday: collect on the Mac, add on the iPhone"></a>① Yesterday: collect on the Mac, add on the iPhone</h1><h2 id="💦-Problem"><a href="#💦-Problem" class="headerlink" title="💦 Problem"></a>💦 Problem</h2><p>The members’ site posts exam dates in notice titles such as “Information about the Review Test on Wednesday, January 20”. (The titles and data in this post are replaced with examples.)</p>
+<p>To avoid missing them, I wanted the dates in my iPhone calendar, with an alert two weeks before.</p>
+<h2 id="💭-Solution"><a href="#💭-Solution" class="headerlink" title="💭 Solution"></a>💭 Solution</h2><p>I split the work in two: the Mac collects the information, and the iPhone creates the events.</p>
+<p>Members’ site → Mac script → CSV → iCloud Drive → Shortcut → Calendar</p>
+<p>1. Run the script on the Mac and log in yourself in the browser it opens.</p>
+<p>The login state stays in a folder used only by Playwright. The ID and password are not written in the script or in any settings file.</p>
+<p>2. Take the date and exam name from each notice title, write them to a CSV, and put it in iCloud Drive.</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">id,date,title,published,notice_title</span><br><span class="line">EXAM_0001,2027-01-20,確認テスト,2026-12-15,1月20日（水）「確認テスト」のご案内</span><br></pre></td></tr></table></figure>
+
+<p>The titles do not include the year, so the script works it out from the date the notice was posted. This is the part that writes the file.</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">write_csv_atomic</span>(<span class="params">path, rows</span>):</span><br><span class="line">    <span class="comment"># Write under another name first, so a half-written file is never read</span></span><br><span class="line">    tmp = path.<span class="title function_ invoke__">with_name</span>(path.<span class="property">name</span> + <span class="string">&quot;.tmp&quot;</span>)</span><br><span class="line">    <span class="keyword">with</span> tmp.<span class="title function_ invoke__">open</span>(<span class="string">&quot;w&quot;</span>, newline=<span class="string">&quot;&quot;</span>, encoding=<span class="string">&quot;utf-8&quot;</span>) <span class="keyword">as</span> file:  <span class="comment"># no BOM</span></span><br><span class="line">        writer = csv.<span class="title function_ invoke__">DictWriter</span>(file, fieldnames=FIELDS, lineterminator=<span class="string">&quot;\n&quot;</span>)</span><br><span class="line">        writer.<span class="title function_ invoke__">writeheader</span>()</span><br><span class="line">        writer.<span class="title function_ invoke__">writerows</span>(rows)</span><br><span class="line">    os.<span class="title function_ invoke__">replace</span>(tmp, path)</span><br></pre></td></tr></table></figure>
+
+<p>3. In the Shortcuts app on the iPhone, turn each CSV line into an event.</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">Get new_exams.csv (turn off the &quot;error if not found&quot; option)</span><br><span class="line">If the file has any value</span><br><span class="line">    Split by new lines</span><br><span class="line">    Repeat with each item</span><br><span class="line">        If it contains &quot;EXAM_&quot;</span><br><span class="line">            Split by &quot;,&quot; and store the ID, date, exam name and title in variables</span><br><span class="line">            Find calendar events (notes contain the ID)</span><br><span class="line">            If there are no events</span><br><span class="line">                Add new event (all day, alert 2 weeks before, ID and title in notes)</span><br><span class="line">    Delete new_exams.csv</span><br></pre></td></tr></table></figure>
+
+<p>Note: The shortcut splits each line at commas, so any “,” inside an exam name or title is changed to a full-width “，” before the CSV is written.</p>
+<p>Note: With the ID in the event’s notes, the shortcut can use it to check whether the same exam has already been added.</p>
+<p>Note: Turn off the option that shows the compose sheet when adding an event. If it is on, a confirmation screen seems to appear for every event.</p>
+<p>I ran it on the Mac and confirmed that the events reached the iPhone calendar through iCloud.</p>
+<h2 id="🔧-Where-I-got-stuck"><a href="#🔧-Where-I-got-stuck" class="headerlink" title="🔧 Where I got stuck"></a>🔧 Where I got stuck</h2><p><strong>The script found zero notices</strong></p>
+<p>The first version of the script could not read a single notice. Each notice was in a “dl” tag, and the script was not looking for that tag.</p>
+<p>Instead of searching for parts of the screen, I changed it to read the JSON embedded in the page first. That gave me the titles and posting dates together.</p>
+<p><strong>The Mac shell script stopped with “unbound variable”</strong></p>
+<p>I had written a full-width parenthesis right after a variable. It seems that bash 3.2 on macOS could not tell where the variable name ended. Putting the name in braces fixed it.</p>
+<p>This stops:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">set</span> <span class="attr">-u</span></span><br><span class="line"><span class="built_in">echo</span> <span class="string">&quot;Python：<span class="variable">$PY</span>（確認用）&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>This works:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">set</span> <span class="attr">-u</span></span><br><span class="line"><span class="built_in">echo</span> <span class="string">&quot;Python：<span class="variable">$&#123;PY&#125;</span>（確認用）&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>Note: “set -u” makes the script stop when a variable is not defined.</p>
+<p><strong>Shortcuts connected the actions in an unexpected way</strong></p>
+<p>When you add an action, the previous result is connected to it automatically. As a result, my shortcut was trying to take values from the previous variable, not from the split list. Store the list in a variable first, and select that variable each time.</p>
+<p>Also, in the Japanese interface, calendar actions are found by searching for 「予定」, not 「イベント」.</p>
+<h1 id="②-Today-can-it-take-less-effort"><a href="#②-Today-can-it-take-less-effort" class="headerlink" title="② Today: can it take less effort?"></a>② Today: can it take less effort?</h1><h2 id="💦-Problem-1"><a href="#💦-Problem-1" class="headerlink" title="💦 Problem"></a>💦 Problem</h2><p>It works, but two things still take effort.</p>
+<ul>
+<li><p>Building the shortcut by hand took more than an hour</p>
+</li>
+<li><p>Each update means starting the Mac and running the script</p>
+</li>
+</ul>
+<h2 id="💭-Ideas-for-simplifying-it"><a href="#💭-Ideas-for-simplifying-it" class="headerlink" title="💭 Ideas for simplifying it"></a>💭 Ideas for simplifying it</h2><p>I have not tried the following ideas yet.</p>
+<p><strong>Idea A: let an AI read a screenshot from the phone</strong></p>
+<p>My first idea was to give an AI a screenshot of the notice list and have it write the CSV in the fixed format. All I would do is move the CSV to the iCloud folder.</p>
+<p>But if the AI can read the dates, the CSV and the shortcut may not be needed at all. The Claude iOS app can add events to the calendar.</p>
+<p>Log in on the phone → Screenshot → AI reads it → Calendar</p>
+<p>Note: Some notices do not have the date in the title, only in an attached PDF. Those need a screenshot of the PDF as well.</p>
+<p>Note: Mixing this with the method in ① may create the same event twice, because the IDs will not match. Use only one of them.</p>
+<p>Note: Before sharing a screenshot, check that it does not show a name or membership number.</p>
+<p><strong>Idea B: create the shortcut from a description</strong></p>
+<p>In iOS 27, you can describe what you want in words and Apple Intelligence creates the shortcut. The idea is to have an AI write the description and paste it into this field.</p>
+<p><img src="/2027/01/01/%E4%BC%9A%E5%93%A1%E3%82%B5%E3%82%A4%E3%83%88%E3%81%AE%E8%A9%A6%E9%A8%93%E6%97%A5%E7%A8%8B%E3%82%92iPhone%E3%81%AE%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E3%81%AB%E5%85%A5%E3%82%8C%E3%82%8B%E3%83%A1%E3%83%A2/shortcut-describe.png" alt="New shortcut screen in the Shortcuts app in Japanese, with a heading asking what the shortcut should do and a text field for describing it" loading="lazy"></p>
+<p>However, an Engadget article says the results vary: sometimes it works, and sometimes it does not. A shortcut like the one in ①, with a loop and several conditions, may not come out right the first time.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Method in ①</th>
+<th>Idea A</th>
+<th>Idea B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Devices</td>
+<td>Mac and iPhone</td>
+<td>iPhone only</td>
+<td>Mac and iPhone</td>
+</tr>
+<tr>
+<td>What it saves</td>
+<td>-</td>
+<td>Starting the Mac, the CSV, the shortcut</td>
+<td>Time spent building the shortcut</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Confirmed working</td>
+<td>Not tested</td>
+<td>Not tested</td>
+</tr>
+</tbody></table>
+<p>Idea A looks like it would save the most effort. The method in ① already works, so there is no rush to replace it. Idea B seems better suited to building a new shortcut.</p>
+<h2 id="🌊-Yokotenkai-where-else-this-helps"><a href="#🌊-Yokotenkai-where-else-this-helps" class="headerlink" title="🌊 Yokotenkai: where else this helps"></a>🌊 Yokotenkai: where else this helps</h2><ul>
+<li><p>When you automate something, keep collecting and registering separate, with a simple file such as a CSV in between. It makes it easier to see where things stopped.</p>
+</li>
+<li><p>Before reading information automatically from a site that requires a login, check its terms of use, and access it only as often as you need to.</p>
+</li>
+<li><p>Once something works, go through the steps one by one and see whether any can be removed. Removing a step can help more than doing it faster.</p>
+</li>
+</ul>
+<h2 id="👀-References"><a href="#👀-References" class="headerlink" title="👀 References"></a>👀 References</h2><ul>
+<li>Playwright: starting a browser that keeps its login state (launch_persistent_context)</li>
+</ul>
+<p><a target="_blank" rel="noopener" href="https://playwright.dev/python/docs/api/class-browsertype">https://playwright.dev/python/docs/api/class-browsertype</a></p>
+<ul>
+<li>Shortcuts User Guide (Apple, Japanese)</li>
+</ul>
+<p><a target="_blank" rel="noopener" href="https://support.apple.com/ja-jp/guide/shortcuts/welcome/ios">https://support.apple.com/ja-jp/guide/shortcuts/welcome/ios</a></p>
+<ul>
+<li>What’s new in Shortcuts for iOS 27 (Apple)</li>
+</ul>
+<p><a target="_blank" rel="noopener" href="https://support.apple.com/en-us/149045">https://support.apple.com/en-us/149045</a></p>
+<ul>
+<li>Use Claude with iOS apps</li>
+</ul>
+<p><a target="_blank" rel="noopener" href="https://support.claude.com/en/articles/11869619-use-claude-with-ios-apps">https://support.claude.com/en/articles/11869619-use-claude-with-ios-apps</a></p>
+<ul>
+<li>How to create shortcuts with Apple Intelligence (Engadget)</li>
+</ul>
+<p><a target="_blank" rel="noopener" href="https://engadget.com/2283983/how-to-create-iphone-shortcuts-with-apple-intelligence-and-why-you-should/">https://engadget.com/2283983/how-to-create-iphone-shortcuts-with-apple-intelligence-and-why-you-should/</a></p>
+
+    </div>
+
+    
+        <hr class="fhr">
+        <div class="giscus"></div>
+        <script src="https://giscus.app/client.js"
+            data-repo="aliensou/aliensou.github.io"
+            data-repo-id="MDEwOlJlcG9zaXRvcnk1MDMzNTE4OA=="
+            data-category="Announcements"
+            data-category-id="DIC_kwDOAwAN1M4DOfHf"
+            data-mapping="specific"
+            data-term="en/2027/01/01/exam-dates-to-iphone-calendar"
+            data-strict="1"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="top"
+            data-theme="light"
+            data-lang="en"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async></script>
+    
+</div>
+    <div class="footer" id="footer">
+    
+    <p><h4>Copyright © 2020 | Author: YUJA</h4>
+    <a class="lang-switch" href="/2027/01/01/%E4%BC%9A%E5%93%A1%E3%82%B5%E3%82%A4%E3%83%88%E3%81%AE%E8%A9%A6%E9%A8%93%E6%97%A5%E7%A8%8B%E3%82%92iPhone%E3%81%AE%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E3%81%AB%E5%85%A5%E3%82%8C%E3%82%8B%E3%83%A1%E3%83%A2/" lang="ja" hreflang="ja">日本語</a>
+    <!--         <script type="text/javascript">
+    var cnzz_protocol = (("https:" == document.location.protocol) ? "https://" : "http://");
+    document.write(unescape("%3Cspan id='cnzz_stat_icon_1278548644'%3E%3C/span%3E%3Cscript src='" + cnzz_protocol + "v1.cnzz.com/stat.php%3Fid%3D1278548644%26show%3Dpic1' type='text/javascript'%3E%3C/script%3E"));
+    </script> -->
+</p>
+</div>
+
+<script src="/libs/jquery.min.js"></script>
+
+
+<script src="/libs/highlight/highlight.pack.js"></script>
+
+<script src="/js/js.js?v=2d287b6a"></script>
+
+<script data-goatcounter="https://yuja.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+
+    <script type="text/javascript" color="173,174,173" opacity='1' zIndex="-2" count="99" src="/libs/canvas-nest/canvas-nest.min.js"></script>
+</body>
+</html>
